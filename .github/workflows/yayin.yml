@@ -1,0 +1,30 @@
+# CLK Player: "yayin" dalına yeni APK gönderilince GitHub sürümünü otomatik oluşturur.
+# Dosyalar: surum.txt (örn. 0.4.4), notlar.md (yenilikler), CLK-Player.apk
+name: CLK Player sürüm yayını
+on:
+  push:
+    branches: [yayin]
+permissions:
+  contents: write
+jobs:
+  yayinla:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sürümü yayınla
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          VER=$(tr -d ' \r\n' < surum.txt)
+          TAG="v$VER"
+          test -s CLK-Player.apk
+          cp CLK-Player.apk "CLK-Player-$TAG.apk"
+          sha256sum CLK-Player.apk
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" CLK-Player.apk "CLK-Player-$TAG.apk" --clobber
+            gh release edit "$TAG" --notes-file notlar.md --latest
+          else
+            gh release create "$TAG" CLK-Player.apk "CLK-Player-$TAG.apk" \
+              --target "$GITHUB_SHA" --title "CLK Player $TAG" --notes-file notlar.md --latest
+          fi
