@@ -1,0 +1,29 @@
+# Her gün TMDB'nin herkese açık dosyalarından popülerlik listesini üretir ve "veri" dalına koyar.
+name: Popülerlik listesi
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["populer/**", ".github/workflows/populer.yml"]
+permissions:
+  contents: write
+concurrency: populer
+jobs:
+  uret:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Listeyi üret
+        run: mkdir -p cikti && python3 populer/uret.py cikti/populer.bin.gz
+      - name: veri dalına koy
+        run: |
+          set -e
+          cd cikti
+          echo "Popülerlik verisi: TMDB (themoviedb.org). Bu proje TMDB tarafından onaylanmamış veya sertifikalanmamıştır." > KAYNAK.txt
+          git init -q -b veri
+          git add .
+          git -c user.name="CLK Player" -c user.email="orcin7878-source@users.noreply.github.com" commit -qm "Popülerlik $(date -u +%F)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" veri
