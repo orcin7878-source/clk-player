@@ -7,13 +7,13 @@ const DE = (HASH[2] || ((navigator.language || '').toLowerCase().startsWith('de'
 const T = DE ? {
   tCode: 'Code auf deinem TV', g1: 'TV verbinden', g2: 'Melde dich mit deinem CLK-Konto an, der Rest passiert von selbst.', n1: 'Konto erstellen', n2: 'Dein TV wird gleich mitverbunden.',
   mail: 'E-Mail', pass: 'Passwort', pass6: 'Passwort (mind. 6 Zeichen)', go: 'Verbinden', goN: 'Erstellen und verbinden', wait: 'Einen Moment …', tvWait: 'Warte auf deinen TV …', q: 'Noch kein Konto?', sw: 'Erstellen', qN: 'Schon ein Konto?', swN: 'Anmelden',
-  forgot: 'Passwort vergessen', app: 'In der App öffnen', foot: 'Nur dein TV kann dein Passwort öffnen', show: 'Passwort anzeigen', ok1: 'Dein TV ist bereit', ok2: 'Viel Spaß! Du kannst diese Seite schließen.', again: 'Weiteren TV verbinden',
+  forgot: 'Passwort vergessen', app: 'In der App öffnen', foot: 'Nur dein TV kann dein Passwort öffnen', show: 'Passwort anzeigen', ok1: 'Viel Spaß!', ok2: 'Der TV ist verbunden.\nDu kannst diese Seite schließen.', again: 'Weiteren TV verbinden',
   eCode: 'Gib den 6-stelligen Code von deinem TV ein.', eMail: 'Gib deine E-Mail-Adresse ein.', ePass: 'Gib dein Passwort ein.', e6: 'Das Passwort braucht mindestens 6 Zeichen.', eOld: 'Dieser Code gilt nicht mehr. Hol dir am TV einen neuen Code.', eLogin: 'E-Mail oder Passwort ist falsch.', eExists: 'Für diese E-Mail gibt es schon ein Konto. Melde dich an.', eMany: 'Zu viele Versuche. Warte ein paar Minuten.', eBlocked: 'Dieses Konto ist gesperrt.', eNet: 'Keine Verbindung. Prüfe dein Internet.', eAny: 'Das hat nicht geklappt. Versuch es noch einmal.', eTv: 'Dein TV antwortet nicht. Lass die Code-Seite am TV offen und hol dir einen neuen Code.', eLong: 'Dieses Passwort ist zu lang für die TV-Verbindung. Melde dich direkt am TV an.', mSent: 'Wenn es ein Konto gibt, ist die Mail unterwegs. Schau auch im Spam-Ordner nach.', made: 'Dein Konto ist erstellt, aber der TV ist noch nicht verbunden. '
 } : {
-  tCode: "TV'ndeki kod", g1: "TV'ni bağla", g2: 'CLK hesabınla giriş yap, gerisi kendiliğinden olur.', n1: 'Hesabını oluştur', n2: "TV'n de aynı anda bağlanır.",
-  mail: 'E-posta', pass: 'Şifre', pass6: 'Şifre (en az 6 karakter)', go: 'Bağla', goN: 'Oluştur ve bağla', wait: 'Bekle…', tvWait: "TV'n bekleniyor…", q: 'Hesabın yok mu?', sw: 'Oluştur', qN: 'Hesabın var mı?', swN: 'Giriş yap',
-  forgot: 'Şifremi unuttum', app: 'Uygulamada aç', foot: "Şifreni yalnız kendi TV'n açabilir", show: 'Şifreyi göster', ok1: "TV'n hazır", ok2: 'İyi seyirler! Bu sayfayı kapatabilirsin.', again: 'Başka TV bağla',
-  eCode: "TV'ndeki 6 haneli kodu yaz.", eMail: 'E-posta adresini yaz.', ePass: 'Şifreni yaz.', e6: 'Şifre en az 6 karakter olmalı.', eOld: "Bu kod artık geçerli değil. TV'de yeni kod al.", eLogin: 'E-posta veya şifre yanlış.', eExists: 'Bu e-postayla zaten bir hesap var. Giriş yap.', eMany: 'Çok fazla deneme oldu. Birkaç dakika bekle.', eBlocked: 'Bu hesap kapatılmış.', eNet: 'Bağlantı yok. İnternetini kontrol et.', eAny: 'Olmadı, tekrar dene.', eTv: "TV'n cevap vermedi. TV'de kod ekranını açık tut ve yeni kod al.", eLong: "Bu şifre TV'ye göndermek için çok uzun. Doğrudan TV'de giriş yap.", mSent: 'Bu adresle bir hesap varsa mail yola çıktı. Spam klasörüne de bak.', made: "Hesabın açıldı ama TV'n henüz bağlanmadı. "
+  tCode: "TV'deki kod", g1: 'Televizyonu bağla', g2: 'CLK hesabınla giriş yap, gerisi kendiliğinden olur.', n1: 'Hesabını oluştur', n2: 'Televizyon da aynı anda bağlanır.',
+  mail: 'E-posta', pass: 'Şifre', pass6: 'Şifre (en az 6 karakter)', go: 'Bağla', goN: 'Oluştur ve bağla', wait: 'Bekle…', tvWait: 'Televizyon bekleniyor…', q: 'Hesabın yok mu?', sw: 'Oluştur', qN: 'Hesabın var mı?', swN: 'Giriş yap',
+  forgot: 'Şifremi unuttum', app: 'Uygulamada aç', foot: 'Şifren kilitlenerek gönderilir', show: 'Şifreyi göster', ok1: 'İyi seyirler!', ok2: 'Televizyon bağlandı.\nBu sayfayı kapatabilirsin.', again: 'Başka televizyon bağla',
+  eCode: "TV'deki 6 haneli kodu yaz.", eMail: 'E-posta adresini yaz.', ePass: 'Şifreni yaz.', e6: 'Şifre en az 6 karakter olmalı.', eOld: "Bu kod artık geçerli değil. TV'de yeni kod al.", eLogin: 'E-posta veya şifre yanlış.', eExists: 'Bu e-postayla zaten bir hesap var. Giriş yap.', eMany: 'Çok fazla deneme oldu. Birkaç dakika bekle.', eBlocked: 'Bu hesap kapatılmış.', eNet: 'Bağlantı yok. İnternetini kontrol et.', eAny: 'Olmadı, tekrar dene.', eTv: "Televizyon cevap vermedi. Kod ekranını açık tut ve yeni kod al.", eLong: "Bu şifre TV'ye göndermek için çok uzun. Doğrudan TV'de giriş yap.", mSent: 'Bu adresle bir hesap varsa mail yola çıktı. Spam klasörüne de bak.', made: 'Hesabın açıldı ama televizyon henüz bağlanmadı. '
 };
 class Hata extends Error {}
 const API = 'https://identitytoolkit.googleapis.com/v1/accounts:', DOC = `https://firestore.googleapis.com/v1/projects/${PROJE}/databases/(default)/documents/pairs/`;
@@ -71,6 +71,15 @@ function ciz() {
   $('app').hidden = !/Android/i.test(navigator.userAgent) || yeni || !HASH[1];
   if (HASH[1]) $('app').href = `intent://pair?code=${HASH[1]}#Intent;scheme=clkplayer;package=com.orcin.m3u8player;end`;
 }
+/** Bağlandı: ışık alttan iki yana koşar, tepede buluşur, ekran açılır */
+function kutla() {
+  $('h').textContent = T.ok1; $('p').textContent = T.ok2; $('m').className = 'done'; scrollTo(0, 0);
+  const k = $('isik'), w = k.clientWidth - 100, h = k.clientHeight - 100, r = parseFloat(getComputedStyle(k).borderTopLeftRadius), o = w / 2;
+  k.setAttribute('viewBox', `-50 -50 ${w + 100} ${h + 100}`);
+  const sag = `M${o - 2} ${h}H${w - r}A${r} ${r} 0 0 0 ${w} ${h - r}V${r}A${r} ${r} 0 0 0 ${w - r} 0H${o - 2}`, sol = `M${o + 2} ${h}H${r}A${r} ${r} 0 0 1 0 ${h - r}V${r}A${r} ${r} 0 0 1 ${r} 0H${o + 2}`;
+  k.querySelectorAll('path').forEach((p, i) => p.setAttribute('d', i % 2 ? sol : sag));
+  $('toz').querySelectorAll('i').forEach((t, i) => { for (const [a, b] of [['--x', (i * 37 + 11) % 100 + '%'], ['--g', (i * 53 % 17) / 17 * 2.6 + 1.5 + 's'], ['--s', (i * 29 % 7) / 7 * 2 + 3.2 + 's'], ['--b', 2 + i % 3 + 'px'], ['--k', (i % 2 ? 1 : -1) * (6 + i * 7 % 20) + 'px']]) t.style.setProperty(a, b); });
+}
 async function bagla() {
   if (mesgul) return;
   const kod = $('code').value.replace(/\D/g, ''), mail = $('mail').value.trim(), sifre = $('pass').value;
@@ -91,7 +100,7 @@ async function bagla() {
     $('go').textContent = T.tvWait;
     if (!await tvAldi(kod)) throw new Hata(T.eTv);
     $('pass').value = ''; document.activeElement && document.activeElement.blur();
-    $('h').textContent = T.ok1; $('p').textContent = T.ok2; $('m').className = 'done'; scrollTo(0, 0);
+    kutla();
     history.replaceState(null, '', location.pathname);
   } catch (e) {
     ciz(); yaz((acildi ? T.made : '') + (e instanceof Hata ? e.message : T.eAny));
