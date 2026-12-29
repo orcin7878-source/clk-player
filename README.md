@@ -1,0 +1,1 @@
+Şifreli güncelleme dosyaları.
